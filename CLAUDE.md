@@ -7,7 +7,7 @@
 Site do Dr. Santiago Vecina (diagnóstico/quiz, livros, "médico do corpo e da alma") + app interno `team-vecina` (build separado).
 
 - **Domínio(s):** drsantiagovecina.com, www
-- **Repositório:** https://github.com/lucasalves747/santiago.git · branch `main` · último commit 2d6ac0e 2026-11-18 lucasalves747: ok
+- **Repositório:** https://github.com/hewertonscheidegger/santiago.git (privado) · branch `main` · remote `lucas` = https://github.com/lucasalves747/santiago.git (antigo, push duplo: a hospedagem ainda publica dele)
 
 ## Stack
 Vite 7 + React 19 + Tailwind 4 + wouter (gerado no Manus). Gerenciador: pnpm.
