@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import Reveal from "@/components/Reveal";
-import { supabase, type Lead } from "@/lib/supabase";
+import { supabase, TEAM_VECINA_LEADS_TABLE, type Lead } from "@/lib/supabase";
 
 const CSV_COLUMNS: (keyof Lead)[] = [
   "id", "created_at", "name", "email", "phone", "locale", "source",
@@ -83,7 +83,7 @@ export default function AdminLeads() {
     }
     setIsAdmin(true);
     const { data, error } = await supabase
-      .from("leads")
+      .from(TEAM_VECINA_LEADS_TABLE)
       .select("*")
       .order("created_at", { ascending: false })
       .limit(1000);

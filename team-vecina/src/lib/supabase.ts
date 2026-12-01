@@ -2,6 +2,7 @@ import { z } from "zod";
 import { supabase } from "../../../shared/supabase";
 
 export { supabase };
+export const TEAM_VECINA_LEADS_TABLE = "team_vecina_leads";
 
 export const leadInputSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(160),
@@ -31,10 +32,10 @@ export type Lead = {
   created_at: string;
 };
 
-/** Grava um lead na tabela public.leads (RLS permite só INSERT para visitantes). */
+/** Grava um lead do Team Vecina com consentimento. */
 export async function createLead(input: LeadInput) {
   const lead = leadInputSchema.parse(input);
-  const { error } = await supabase.from("leads").insert({
+  const { error } = await supabase.from(TEAM_VECINA_LEADS_TABLE).insert({
     name: lead.name,
     email: lead.email.toLowerCase(),
     phone: lead.phone || null,

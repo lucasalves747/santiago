@@ -128,7 +128,7 @@ export default function ToolDetail({ slug }: ToolDetailProps) {
           <section className="sv-tool-form-section" id="baixar">
             <Reveal className="sv-tool-form-copy">
               <p className="sv-eyebrow">Acesso gratuito</p>
-              <h2 className="sv-display">Receba o material no seu e-mail.</h2>
+              <h2 className="sv-display">Baixe o material gratuito.</h2>
               <p>
                 Preencha o formulário para liberar o PDF. Você também pode receber conteúdos
                 pontuais sobre performance, metabolismo e recuperação. Sem spam.
