@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -16,6 +17,10 @@ export default function ThankYou() {
   const search = useSearch();
   const params = new URLSearchParams(search);
   const tool = getTool(params.get("tool") ?? "");
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   return (
     <>
