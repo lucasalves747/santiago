@@ -14,6 +14,9 @@ import LeadForm from "@/components/LeadForm";
 import FaqList from "@/components/FaqList";
 import { DISCLAIMER } from "@/content/site";
 
+const CLASS_DATE = "2026-12-07";
+const CLASS_DATE_LABEL = "7 de dezembro de 2026";
+
 const lessons = [
   {
     title: "Por que o cansaço não é falta de força de vontade",
@@ -33,7 +36,7 @@ const faqs = [
   {
     question: "A aula é ao vivo ou gravada?",
     answer:
-      "A próxima edição será ao vivo, com espaço para perguntas. Ao entrar na lista, você recebe a data, o horário e o link de acesso antes da aula.",
+      `A próxima edição será ao vivo na segunda-feira, ${CLASS_DATE_LABEL}, com espaço para perguntas. Ao entrar na lista, você recebe o horário e o link de acesso antes da aula.`,
   },
   {
     question: "Preciso pagar para participar?",
@@ -52,7 +55,7 @@ export default function ClassPage() {
     <>
       <PageMeta
         title="Aula gratuita: energia, recuperação e performance | Dr. Santiago Vecina"
-        description="Entre na lista da próxima aula gratuita sobre energia, recuperação e performance. Conteúdo educativo do Dr. Santiago Vecina."
+        description={`Entre na lista da aula gratuita de ${CLASS_DATE_LABEL} sobre energia, recuperação e performance com o Dr. Santiago Vecina.`}
         path="/aula"
         image="/images/image-1.webp"
       />
@@ -75,7 +78,7 @@ export default function ClassPage() {
             <div className="sv-class-meta">
               <span><MonitorPlay size={15} /> Ao vivo, online</span>
               <span><Clock size={15} /> 45–60 minutos</span>
-              <span><CalendarClock size={15} /> Data enviada por e-mail</span>
+              <span><CalendarClock size={15} /> <time dateTime={CLASS_DATE}>{CLASS_DATE_LABEL}</time></span>
             </div>
           </div>
         </div>
@@ -110,7 +113,7 @@ export default function ClassPage() {
             <LeadForm
               source="aula-gratuita-lista"
               title="Entrar na lista da aula"
-              subtitle="Receba a data, o link de acesso e o material complementar."
+              subtitle="Receba o horário, o link de acesso e o material complementar."
               buttonLabel="Quero participar"
               requirePhone={false}
             />
