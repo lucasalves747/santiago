@@ -5,11 +5,12 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build && vite build --config vite.team.config.ts",
+    "build": "vite build && vite build --config vite.team.config.ts && vite build --config vite.guardioes.config.ts",
     "preview": "vite preview --host",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && tsc --noEmit -p guardioes",
     "format": "prettier --write .",
     "dev:team": "vite --config vite.team.config.ts",
+    "dev:guardioes": "vite --config vite.guardioes.config.ts",
     "check:team": "tsc --noEmit -p team-vecina"
   },
   "dependencies": {

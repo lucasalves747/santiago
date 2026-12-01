@@ -1,14 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { supabase } from "../../../shared/supabase";
 
-// Mesmo projeto Supabase usado pelo diagnóstico do site principal.
-// Pode ser sobrescrito por VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY.
-const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || "https://fclzlgizmcrrxuinsttw.supabase.co";
-const SUPABASE_ANON_KEY =
-  import.meta.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_f4lrS0pwxZUexjlvGfBL1w_CBN_V8Pf";
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export { supabase };
 
 export const leadInputSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(160),

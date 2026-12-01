@@ -2,6 +2,8 @@
     "framework": "vite",
     "outputDirectory": "dist/public",
     "rewrites": [
+        { "source": "/guardioes", "destination": "/guardioes/index.html" },
+        { "source": "/guardioes/:path((?!assets/)[^.]*)", "destination": "/guardioes/index.html" },
         { "source": "/diagnostico", "destination": "/index.html" },
         { "source": "/diagnostico/", "destination": "/index.html" },
         { "source": "/medico-do-corpo-e-da-alma", "destination": "/medico-do-corpo-e-da-alma/index.html" },

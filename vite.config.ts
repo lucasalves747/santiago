@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "node:path";
-import { defineConfig, type Plugin, type ViteDevServer } from "vite";
+import { createServer, defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
@@ -151,7 +151,45 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), viteSingleFile()];
+function isGuardioesPage(url: string) {
+  const pathname = url.split("?")[0];
+  return /^\/guardioes(?:\/(?!assets\/|src\/|@)[^.]*)?$/.test(pathname);
+}
+
+function guardioesRoutes(): Plugin {
+  return {
+    name: "guardioes-routes",
+    async configureServer(server) {
+      const guardioes = await createServer({
+        configFile: path.join(PROJECT_ROOT, "vite.guardioes.config.ts"),
+        server: {
+          middlewareMode: true,
+          hmr: server.httpServer ? { server: server.httpServer } : false,
+        },
+      });
+      server.httpServer?.once("close", () => void guardioes.close());
+      server.middlewares.use((req, res, next) => {
+        const url = req.url ?? "";
+        if (/^\/guardioes(?:\/|\?|$)/.test(url)) {
+          if (isGuardioesPage(url)) req.url = "/guardioes/index.html";
+          guardioes.middlewares(req, res, next);
+        } else {
+          next();
+        }
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (isGuardioesPage(req.url ?? "")) {
+          req.url = "/guardioes/index.html";
+        }
+        next();
+      });
+    },
+  };
+}
+
+const plugins = [guardioesRoutes(), react(), tailwindcss(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), viteSingleFile()];
 
 export default defineConfig({
   plugins,

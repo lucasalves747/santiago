@@ -15,6 +15,13 @@ const navLinks = [
   { label: "Contato", href: "#contato" },
 ];
 
+const siteLinks = [
+  { label: "Guardiões", href: "/guardioes" },
+  { label: "Tratamento", href: "/tratamento" },
+  { label: "Ferramentas", href: "/ferramentas" },
+  { label: "Aula gratuita", href: "/aula" },
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,8 +75,8 @@ export default function Navbar() {
         </button>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.slice(0, 5).map((link) => (
+        <div className="hidden lg:flex items-center gap-5">
+          {navLinks.slice(1, 4).map((link) => (
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
@@ -78,6 +85,16 @@ export default function Navbar() {
             >
               {link.label}
             </button>
+          ))}
+          {siteLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-[oklch(0.75_0.008_285)] hover:text-gold transition-colors duration-300 text-xs tracking-[0.1em] uppercase font-semibold"
+              style={{ fontFamily: "'Nunito Sans', sans-serif" }}
+            >
+              {link.label}
+            </a>
           ))}
         </div>
 
@@ -103,6 +120,17 @@ export default function Navbar() {
               >
                 {link.label}
               </button>
+            ))}
+            {siteLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-left text-[oklch(0.75_0.008_285)] hover:text-gold transition-colors duration-300 text-sm tracking-[0.15em] uppercase font-semibold py-2 border-b border-[oklch(0.22_0.008_285)]"
+                style={{ fontFamily: "'Nunito Sans', sans-serif" }}
+              >
+                {link.label}
+              </a>
             ))}
           </div>
         </div>
